@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Manage Complaints{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-clipboard-check"></i> Manage Complaints</h3>
+    <form method="get" class="d-flex gap-2">
+        <select name="status" class="form-select">
+            <option value="">All statuses</option>
+            <option value="submitted">Submitted</option>
+            <option value="in_review">In Review</option>
+            <option value="under_investigation">Under Investigation</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+        </select>
+        <button class="btn btn-outline-primary">Filter</button>
+    </form>
+</div>
+<div class="card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Subject</th>
+                    <th>Submitted By</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint.subject }}</td>
+                    <td>{% if complaint.is_anonymous %}Anonymous{% else %}{{ complaint.submitted_by.username }}{% endif %}</td>
+                    <td>{{ complaint.get_category_display }}</td>
+                    <td>{{ complaint.get_status_display }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'complaints:detail' complaint.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+                        <a href="{% url 'complaints:respond' complaint.pk %}" class="btn btn-sm btn-success">Respond</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">No complaints found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

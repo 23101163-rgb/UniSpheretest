@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<h3>{{ category.name }}</h3><p class="text-muted">{{ category.description }}</p>
+{% for t in threads %}<div class="card p-3 mb-2">
+    <h6><a href="{% url 'forum:thread_detail' t.pk %}" class="text-decoration-none">{% if t.is_pinned %}<i class="bi bi-pin text-danger"></i> {% endif %}{{ t.title }}</a></h6>
+    <small class="text-muted">{{ t.author.get_full_name }} | {{ t.created_at|timesince }} ago | {{ t.reply_count }} replies | ▲ {{ t.upvote_count }}</small>
+</div>{% empty %}<p class="text-muted">No threads in this category.</p>{% endfor %}
+{% endblock %}

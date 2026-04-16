@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="col-md-8">
+    <div class="card p-4">
+
+        <!-- 🔹 HEADER -->
+        <div class="d-flex align-items-center mb-3">
+            {% if profile_user.profile_picture %}
+                <img src="{{ profile_user.profile_picture.url }}"
+                     alt="Profile Picture"
+                     class="rounded-circle me-3"
+                     style="width:80px; height:80px; object-fit:cover;">
+            {% else %}
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                     style="width:80px;height:80px;font-size:2rem;">
+                    {{ profile_user.first_name.0 }}{{ profile_user.last_name.0 }}
+                </div>
+            {% endif %}
+
+            <div>
+                <h3 class="mb-1">{{ profile_user.get_full_name }}</h3>
+
+                <div class="d-flex flex-wrap gap-2 mb-1">
+                    <span class="badge bg-primary">
+                        {{ profile_user.get_role_display }}
+                    </span>
+
+                    {% if profile_user.is_mentor_available %}
+                        <span class="badge bg-success">
+                            Mentor Available
+                        </span>
+                    {% endif %}
+
+                    {% if profile_user.is_club_member %}
+                        <span class="badge bg-success">
+                            <i class="bi bi-people-fill me-1"></i> Club Member
+                        </span>
+                    {% endif %}
+                </div>
+
+                <p class="text-muted mb-0">
+                    {{ profile_user.university_id }}
+                    {% if profile_user.department %} | {{ profile_user.department }}{% endif %}
+                </p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- 🔥 CLUB INFO -->
+        {% if profile_user.is_club_member %}
+        <div class="mb-3">
+            <h6 class="fw-bold mb-2">
+                <i class="bi bi-diagram-3 me-1 text-success"></i> Club Information
+            </h6>
+
+            <div class="d-flex flex-wrap gap-2">
+                {% if profile_user.club_name %}
+                    <span class="badge bg-primary">
+                        {{ profile_user.get_club_display }}
+                    </span>
+                {% endif %}
+
+                {% if profile_user.club_position %}
+                    <span class="badge bg-dark">
+                        {{ profile_user.get_club_position_display }}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- 🔹 BASIC INFO -->
+        {% if profile_user.bio %}
+            <p><strong>Bio:</strong> {{ profile_user.bio }}</p>
+        {% endif %}
+
+        {% if profile_user.research_interests %}
+            <p><strong>Research Interests:</strong> {{ profile_user.research_interests }}</p>
+        {% endif %}
+
+        {% if profile_user.expertise %}
+            <p><strong>Expertise:</strong> {{ profile_user.expertise }}</p>
+        {% endif %}
+
+        {% if profile_user.company %}
+            <p><strong>Company:</strong> {{ profile_user.company }}</p>
+        {% endif %}
+
+        <!-- 🔹 ACTION -->
+        {% if profile_user == request.user %}
+            <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary mt-3 btn-ripple">
+                Edit Profile
+            </a>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

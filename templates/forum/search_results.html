@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Search Forum{% endblock %}
+{% block content %}
+<h3>Search Forum</h3>
+<form class="mb-3" method="get"><div class="input-group"><input type="text" name="q" class="form-control" placeholder="Search threads..." value="{{ query }}"><button class="btn btn-primary">Search</button></div></form>
+{% for t in threads %}<div class="card p-3 mb-2">
+    <h6><a href="{% url 'forum:thread_detail' t.pk %}">{{ t.title }}</a></h6>
+    <small class="text-muted">{{ t.author.get_full_name }} | {{ t.category.name }} | {{ t.reply_count }} replies</small>
+</div>{% empty %}{% if query %}<p class="text-muted">No results found.</p>{% endif %}{% endfor %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Discussion Forum{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-chat-dots"></i> Discussion Forum</h3>
+    <div><a href="{% url 'forum:search' %}" class="btn btn-outline-secondary btn-sm me-1"><i class="bi bi-search"></i> Search</a>
+    <a href="{% url 'forum:thread_create' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> New Thread</a></div>
+</div>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card p-3"><h5>Categories</h5>
+        {% for c in categories %}<a href="{% url 'forum:category' c.slug %}" class="d-block py-1">{{ c.name }} <span class="badge bg-light text-dark">{{ c.threads.count }}</span></a>{% endfor %}
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h5>Recent Discussions</h5>
+        {% for t in recent_threads %}<div class="card p-3 mb-2">
+            <div class="d-flex justify-content-between"><h6 class="mb-0"><a href="{% url 'forum:thread_detail' t.pk %}" class="text-decoration-none">{{ t.title }}</a></h6>
+            <small class="text-muted">{{ t.created_at|timesince }} ago</small></div>
+            <small class="text-muted">by {{ t.author.get_full_name }} in {{ t.category.name }} | {{ t.reply_count }} replies | {{ t.views_count }} views | ▲ {{ t.upvote_count }}</small>
+        </div>{% empty %}<p class="text-muted">No discussions yet.</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}
